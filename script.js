@@ -20,7 +20,13 @@ function updateTaskCount() {
 
 // タスクを追加（保存）する関数
 function addTask() {
-  const taskText = input.value;
+  // 前後の空白を取り除いたテキストを取得
+  const taskText = input.value.trim();
+
+  // 文字列が空の場合は何もせず処理を終了
+  if (taskText === '') {
+    return;
+  }
 
   // リスト項目（li）の作成
   const li = document.createElement("li");
